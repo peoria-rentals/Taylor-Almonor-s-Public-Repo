@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental Application – 616 N Cooper St, Peoria IL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: 'Inter', sans-serif; background: #0f0f0f; color: #f0f0f0; min-height: 100vh; }
+
+      .page-header {
+        background: linear-gradient(135deg, #0f0f0f 0%, #1c1c2e 50%, #16213e 100%);
+        padding: 2.5rem 1.5rem 2rem; text-align: center; border-bottom: 1px solid #1e1e1e;
+      }
+      .back-link { display: inline-flex; align-items: center; gap: 0.4rem; color: #e8a838; font-size: 0.8rem; text-decoration: none; margin-bottom: 1.2rem; letter-spacing: 0.04em; transition: opacity 0.2s; }
+      .back-link:hover { opacity: 0.75; }
+      .page-header h1 { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 700; letter-spacing: -0.02em; }
+      .page-header h1 span { color: #e8a838; }
+      .page-header p { font-size: 0.85rem; color: #666; margin-top: 0.4rem; }
+
+      .content { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; display: grid; gap: 1.5rem; }
+
+      .steps-card { background: #161616; border: 1px solid #222; border-radius: 12px; padding: 1.5rem; }
+      .steps-card h2 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #e8a838; margin-bottom: 1.2rem; padding-bottom: 0.75rem; border-bottom: 1px solid #1e1e1e; }
+      .steps { display: grid; gap: 1rem; }
+      .step { display: flex; gap: 1rem; align-items: flex-start; }
+      .step-num { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: rgba(232,168,56,0.15); border: 1px solid rgba(232,168,56,0.3); color: #e8a838; font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+      .step div { padding-top: 0.2rem; }
+      .step strong { font-size: 0.9rem; color: #f0f0f0; display: block; margin-bottom: 0.2rem; }
+      .step p { font-size: 0.82rem; color: #666; line-height: 1.6; }
+      .step p strong { display: inline; color: #e8a838; font-size: inherit; margin: 0; }
+
+      .section-card { background: #161616; border: 1px solid #222; border-radius: 12px; padding: 1.5rem; }
+      .section-card h2 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: #e8a838; margin-bottom: 1.2rem; padding-bottom: 0.75rem; border-bottom: 1px solid #1e1e1e; }
+
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+      .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+      .form-group.full { grid-column: 1 / -1; }
+      .form-group label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: #666; }
+      .form-group label .opt { color: #444; text-transform: none; font-weight: 400; letter-spacing: 0; }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        background: #0f0f0f; border: 1px solid #2a2a2a; border-radius: 8px;
+        color: #f0f0f0; font-family: 'Inter', sans-serif; font-size: 0.9rem;
+        padding: 0.65rem 0.9rem; transition: border-color 0.2s; width: 100%;
+      }
+      .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #e8a838; }
+      .form-group select option { background: #1a1a1a; }
+      .form-group textarea { resize: vertical; min-height: 90px; }
+
+      .student-fields { display: none; grid-column: 1 / -1; }
+      .student-fields.visible { display: contents; }
+      .student-divider { grid-column: 1 / -1; border: none; border-top: 1px solid #1e1e1e; margin: 0.5rem 0; }
+
+      .cosigner-toggle { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; color: #aaa; cursor: pointer; user-select: none; }
+      .cosigner-toggle input[type="checkbox"] { accent-color: #e8a838; width: 16px; height: 16px; cursor: pointer; }
+      #cosignerFields { display: none; margin-top: 1.2rem; }
+      #cosignerFields.visible { display: grid; }
+
+      .auth-text { font-size: 0.82rem; color: #666; line-height: 1.7; margin-bottom: 1.2rem; }
+      .auth-text strong { color: #aaa; }
+      .sig-row { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: end; }
+      @media (max-width: 480px) { .sig-row { grid-template-columns: 1fr; } }
+
+      .btn-submit { background: #e8a838; color: #0f0f0f; border: none; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700; padding: 0.9rem 2.5rem; transition: opacity 0.2s; white-space: nowrap; }
+      .btn-submit:hover { opacity: 0.85; }
+      .btn-submit:disabled { opacity: 0.45; cursor: not-allowed; }
+
+      #formMsg { display: none; }
+      .msg-success { background: rgba(80,200,120,0.08); border: 1px solid rgba(80,200,120,0.25); border-radius: 12px; padding: 2.5rem; text-align: center; }
+      .msg-success h3 { color: #50c878; font-size: 1.2rem; margin-bottom: 0.6rem; }
+      .msg-success p { font-size: 0.85rem; color: #888; line-height: 1.6; }
+      .msg-error { background: rgba(224,90,90,0.08); border: 1px solid rgba(224,90,90,0.25); border-radius: 12px; padding: 1.5rem; text-align: center; font-size: 0.85rem; color: #e05a5a; }
+
+      footer { text-align: center; padding: 2rem; font-size: 0.75rem; color: #333; }
+    </style>
+  </head>
+  <body>
+
+  <div class="page-header">
+    <a class="back-link" href="index.html">&#8592; Back to listing</a>
+    <h1>Rental Application — <span>616 N Cooper St</span></h1>
+    <p>First Floor Unit &bull; Peoria, IL 61606 &bull; $750 / room &bull; Available June 8, 2026</p>
+  </div>
+
+  <div class="content">
+
+    <div class="steps-card">
+      <h2>What to expect</h2>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><div><strong>Submit this application</strong><p>Fill out all sections below and submit. Takes about 5 minutes.</p></div></div>
+        <div class="step"><span class="step-num">2</span><div><strong>We review your application</strong><p>We'll be in touch within 2 business days.</p></div></div>
+        <div class="step"><span class="step-num">3</span><div><strong>Background &amp; credit check</strong><p>If approved, you'll receive a <strong>TransUnion SmartMove</strong> link via email. You'll complete the screening directly on their site (~$25–40 fee, paid by applicant). Results come back within minutes.</p></div></div>
+        <div class="step"><span class="step-num">4</span><div><strong>Lease signing</strong><p>Once screening clears, we'll finalize your lease and move-in details.</p></div></div>
+      </div>
+    </div>
+
+    <div id="appForm">
+
+      <div class="section-card">
+        <h2>Personal Information</h2>
+        <div class="form-grid">
+          <div class="form-group"><label for="fullName">Full Name</label><input type="text" id="fullName" placeholder="Jane Smith" required></div>
+          <div class="form-group"><label for="dob">Date of Birth</label><input type="date" id="dob" required></div>
+          <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" placeholder="you@email.com" required></div>
+          <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" placeholder="(309) 555-0100" required></div>
+          <div class="form-group full"><label for="address">Current Address</label><input type="text" id="address" placeholder="123 Main St, City, IL 61600" required></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>Student &amp; Academic Information</h2>
+        <div class="form-grid">
+
+          <div class="form-group full">
+            <label for="isStudent">Are you a student?</label>
+            <select id="isStudent" required>
+              <option value="" disabled selected>Select…</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+
+          <div class="student-fields" id="studentFields">
+            <hr class="student-divider">
+            <div class="form-group"><label for="school">School / University</label><input type="text" id="school" placeholder="e.g. Bradley University"></div>
+            <div class="form-group">
+              <label for="year">Year in School</label>
+              <select id="year">
+                <option value="" disabled selected>Select…</option>
+                <option>Freshman</option><option>Sophomore</option>
+                <option>Junior</option><option>Senior</option><option>Graduate</option>
+              </select>
+            </div>
+            <div class="form-group"><label for="major">Major</label><input type="text" id="major" placeholder="e.g. Business, Nursing"></div>
+            <div class="form-group"><label for="gradDate">Expected Graduation</label><input type="text" id="gradDate" placeholder="e.g. May 2027"></div>
+            <hr class="student-divider">
+            <div class="form-group"><label for="ref1">Reference 1 <span class="opt">(name &amp; phone or email)</span></label><input type="text" id="ref1" placeholder="John Smith — 309-555-0101"></div>
+            <div class="form-group"><label for="ref2">Reference 2 <span class="opt">(name &amp; phone or email)</span></label><input type="text" id="ref2" placeholder="Dr. Adams — adams@bradley.edu"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>Rental Preferences</h2>
+        <div class="form-grid">
+          <div class="form-group"><label for="moveIn">Desired Move-In Date</label><input type="date" id="moveIn" required></div>
+          <div class="form-group">
+            <label for="leaseTerm">Lease Term</label>
+            <select id="leaseTerm" required>
+              <option value="" disabled selected>Select…</option>
+              <option>6 months</option><option>12 months</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="occupants">Number of Occupants</label>
+            <select id="occupants" required>
+              <option value="" disabled selected>Select…</option>
+              <option value="1">1</option><option value="2">2</option>
+              <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pets">Any Pets?</label>
+            <select id="pets" required>
+              <option value="" disabled selected>Select…</option>
+              <option>No</option><option>Yes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>Address History</h2>
+        <div class="form-grid">
+          <div class="form-group full"><label for="prevAddr1">Previous Address 1 <span class="opt">(include dates lived there)</span></label><input type="text" id="prevAddr1" placeholder="123 Main St, Peoria IL — Aug 2023 to May 2024" required></div>
+          <div class="form-group full"><label for="prevAddr2">Previous Address 2 <span class="opt">(include dates lived there)</span></label><input type="text" id="prevAddr2" placeholder="456 Oak Ave, Chicago IL — Jan 2022 to Jul 2023"></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>Rental History</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="eviction">Have you ever been evicted?</label>
+            <select id="eviction" required>
+              <option value="" disabled selected>Select…</option>
+              <option>No</option><option>Yes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="leaseBroken">Have you ever broken a lease?</label>
+            <select id="leaseBroken" required>
+              <option value="" disabled selected>Select…</option>
+              <option>No</option><option>Yes</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>Co-signer</h2>
+        <label class="cosigner-toggle">
+          <input type="checkbox" id="cosignerCheck"> I have a co-signer / guarantor
+        </label>
+        <div class="form-grid" id="cosignerFields">
+          <div class="form-group"><label for="csName">Co-signer Name</label><input type="text" id="csName" placeholder="Parent / Guardian name"></div>
+          <div class="form-group"><label for="csRelation">Relationship</label><input type="text" id="csRelation" placeholder="e.g. Parent, Guardian"></div>
+          <div class="form-group"><label for="csPhone">Phone</label><input type="tel" id="csPhone" placeholder="(309) 555-0102"></div>
+          <div class="form-group"><label for="csEmail">Email</label><input type="email" id="csEmail" placeholder="parent@email.com"></div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>Additional Notes <span style="color:#444;font-size:0.8rem;font-weight:400;text-transform:none;letter-spacing:0">(optional)</span></h2>
+        <div class="form-group">
+          <textarea id="notes" placeholder="Anything else you'd like us to know…"></textarea>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>Authorization &amp; Signature</h2>
+        <p class="auth-text">
+          By signing below I certify that all information in this application is <strong>true and complete</strong>.
+          I authorize <strong>Taylor Almonor</strong> to verify the information provided and to obtain a credit
+          and background check through TransUnion SmartMove or a similar service. I understand a screening fee
+          may be required and that submitting this application does not guarantee tenancy.
+        </p>
+        <div class="sig-row">
+          <div class="form-group"><label for="sigName">Type your full name as signature</label><input type="text" id="sigName" placeholder="Jane Smith" required></div>
+          <button class="btn-submit" id="submitBtn" onclick="submitApp(event)">Submit Application</button>
+        </div>
+      </div>
+
+    </div>
+    <div id="formMsg"></div>
+  </div>
+
+  <footer>616 N Cooper St &bull; Peoria, IL 61606</footer>
+
+  <script>
+    var studentFields = document.getElementById('studentFields');
+    var studentInputs = ['school','year','major','gradDate','ref1','ref2'];
+
+    document.getElementById('isStudent').addEventListener('change', function () {
+      var isYes = this.value === 'Yes';
+      studentFields.classList.toggle('visible', isYes);
+      studentInputs.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (isYes) { el.setAttribute('required', ''); }
+        else { el.removeAttribute('required'); el.value = ''; }
+      });
+    });
+
+    document.getElementById('cosignerCheck').addEventListener('change', function () {
+      document.getElementById('cosignerFields').classList.toggle('visible', this.checked);
+    });
+
+    async function submitApp(e) {
+      e.preventDefault();
+      var btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting…';
+
+      var isStudent = document.getElementById('isStudent').value === 'Yes';
+
+      var hasCosigner = document.getElementById('cosignerCheck').checked;
+      var csInfo = '';
+      if (hasCosigner) {
+        csInfo = [
+          document.getElementById('csName').value.trim(),
+          document.getElementById('csRelation').value.trim(),
+          document.getElementById('csPhone').value.trim(),
+          document.getElementById('csEmail').value.trim()
+        ].filter(Boolean).join(' | ');
+      }
+
+      var fields = {
+        'Full Name':           document.getElementById('fullName').value.trim(),
+        'Email':               document.getElementById('email').value.trim(),
+        'Phone':               document.getElementById('phone').value.trim(),
+        'Date of Birth':       document.getElementById('dob').value,
+        'Current Address':     document.getElementById('address').value.trim(),
+        'Is Student':          document.getElementById('isStudent').value,
+        'Move-In Date':        document.getElementById('moveIn').value,
+        'Lease Term':          document.getElementById('leaseTerm').value,
+        'Occupants':           parseInt(document.getElementById('occupants').value),
+        'Pets':                document.getElementById('pets').value,
+        'Previous Address 1':  document.getElementById('prevAddr1').value.trim(),
+        'Previous Address 2':  document.getElementById('prevAddr2').value.trim(),
+        'Prior Eviction':      document.getElementById('eviction').value,
+        'Prior Lease Break':   document.getElementById('leaseBroken').value,
+        'Notes':               document.getElementById('notes').value.trim(),
+        'Status':              'Applied'
+      };
+
+      if (isStudent) {
+        fields['School']             = document.getElementById('school').value.trim();
+        fields['Year in School']     = document.getElementById('year').value;
+        fields['Major']              = document.getElementById('major').value.trim();
+        fields['Expected Graduation']= document.getElementById('gradDate').value.trim();
+        fields['Reference 1']        = document.getElementById('ref1').value.trim();
+        fields['Reference 2']        = document.getElementById('ref2').value.trim();
+      }
+
+      if (csInfo) fields['Co-signer Info'] = csInfo;
+
+      try {
+        // Token is loaded from config.js so it is never committed here.
+        var res = await fetch('https://api.airtable.com/v0/appABWSO5DcdfRg6C/Applications', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + (window.AIRTABLE_TOKEN || ''), 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields: fields })
+        });
+        if (!res.ok) throw new Error();
+
+        document.getElementById('appForm').style.display = 'none';
+        document.getElementById('formMsg').style.display = 'block';
+        document.getElementById('formMsg').innerHTML =
+          '<div class="msg-success">' +
+          '<h3>Application Received</h3>' +
+          '<p>Thanks, <strong>' + fields['Full Name'] + '</strong>! We\'ll review your application and be in touch within 2 business days.<br>If approved, you\'ll receive a <strong>TransUnion SmartMove</strong> link via email to complete your background and credit check.</p>' +
+          '</div>';
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Submit Application';
+        document.getElementById('formMsg').style.display = 'block';
+        document.getElementById('formMsg').innerHTML =
+          '<div class="msg-error">Something went wrong. Please try again or email <a href="mailto:almonor.taylor@gmail.com" style="color:#e8a838">almonor.taylor@gmail.com</a> directly.</div>';
+      }
+    }
+  </script>
+  <script>
+    // Set your Airtable token in config.js (gitignored). This file ships with no credentials.
+    window.AIRTABLE_TOKEN = window.AIRTABLE_TOKEN || '';
+  </script>
+
+  </body>
+</html>
