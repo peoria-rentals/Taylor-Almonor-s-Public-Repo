@@ -1,0 +1,2 @@
+// Copy this to config.js, which is gitignored.
+window.APP_CONFIG = { SUBMIT_ENDPOINT: "https://your-worker.example.workers.dev/apply" };
