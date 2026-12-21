@@ -8,7 +8,7 @@ A listing site and rental application flow for a single rental unit, built end t
 - Submissions saved to a database for tracking applicants.
 
 ## Why I built it
-One unit to rent, no per-lead fees, and a way to keep the listing and leads in my own hands.
+I built this for a local homeowner to list their apartment for sale. *Sensitive information has been removed*
 
 ## Stack
 Vanilla HTML/CSS/JS, no framework; Airtable as the backend datasource; deployed as a static site with a small serverless function for writes; built with Claude as a coding assistant.
